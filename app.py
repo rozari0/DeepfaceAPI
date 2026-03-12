@@ -48,12 +48,11 @@ def verify(
 def analyze(
     img: Annotated[UploadFile, File()],
     anti_spoofing: bool = False,
-):
+) -> bool:
     try:
         result = DeepFace.analyze(
             img.file, anti_spoofing=anti_spoofing, actions=["emotion"]
         )
     except SpoofDetected:
-        return HTTPException(status_code=400, detail="Spoofing detected")
-    result = convert_to_python(result)
-    return result
+        return True
+    return False
